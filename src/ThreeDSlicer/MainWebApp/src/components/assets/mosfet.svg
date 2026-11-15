@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"
+    viewBox="-17.3354 -16.921799999999998 32.3354 38.3436">
+    <g transform="translate(0, 4.500000000000007) scale(1, -1)">
+        <path style="stroke-width: 0.25;stroke: red;fill: url(#hatch-45-1);fill-rule: evenodd"
+            d="M 1.96129 3 1.96129 10 3.56903 10 3.56903 6.5 8.39226 6.5 8.39226 10 10 10 10 3 z" />
+        <path style="stroke-width: 0.25;stroke: red;fill: url(#hatch-45-1);fill-rule: evenodd"
+            d="M -1.96129 3 -1.96129 10 -3.56903 10 -3.56903 6.5 -8.39226 6.5 -8.39226 10 -10 10 -10 3 z" />
+        <path style="stroke-width: 0.25;stroke: green;fill: url(#hatch-45-2);fill-rule: evenodd"
+            d="M 10 10 10 11.5 5.87458 11.5 5.87458 10 z" />
+        <path style="stroke-width: 0.25;stroke: green;fill: url(#hatch-45-2);fill-rule: evenodd"
+            d="M -10 10 -10 11.5 -8.48537 11.5 -8.48537 13.1 -8.50686 13.1918 -8.5635 13.2719 -8.64358 13.3285 -8.73537 13.35 -12.3354 13.35 -12.3354 13.885899999999996 -12.3354 14.4218 -8.73537 14.4218 -8.25004 14.3082 -7.82666 14.0087 -7.52719 13.5853 -7.4136 13.1 -7.4136 11.5 -5.87458 11.5 -5.87458 10 z" />
+        <path style="stroke-width: 0.25;stroke: blue;fill: url(#hatch-45-3);fill-rule: evenodd"
+            d="M 10 -3 10 -7 9.235084430006661E-16 -7 -10 -7 -10 -3 -9.235084430006661E-16 -3 z" />
+        <path style="stroke-width: 0.25;stroke: orange;fill: url(#hatch-45-4);fill-rule: evenodd"
+            d="M -3.46168 10 -3.46168 11.5 -5.773159728050814E-15 11.5 3.46168 11.5 3.46168 10 5.773159728050814E-15 10 z" />
+        <path style="stroke-width: 0.25;stroke: purple;fill: url(#hatch-45-5);fill-rule: evenodd"
+            d="M 8.39226 6.5 8.39226 10 3.56903 10 3.56903 6.5 z" />
+        <path style="stroke-width: 0.25;stroke: purple;fill: url(#hatch-45-5);fill-rule: evenodd"
+            d="M -8.39226 6.5 -8.39226 10 -3.56903 10 -3.56903 6.5 z" />
+        <path style="stroke-width: 0.25;stroke: cyan;fill: url(#hatch-45-6);fill-rule: evenodd"
+            d="M -1.961289956954552 10 -2.197522668099063E-06 10 1.961289956954552 10 1.961289987086375 3 9.99999998708422 3 10 0 9.99999998708422 -3 6.592559937956821E-07 -3 -9.99999998708422 -3 -10 0 -9.99999998708422 3 -1.961289987086375 3 z" />
+        <path style="stroke-width: 0.25;stroke: magenta;fill: url(#hatch-45-7);fill-rule: evenodd"
+            d="M -2.77523 12.5 -2.77523 11.5 -4.3558664924337915E-15 11.5 2.77523 11.5 2.77523 12.5 0.535885 12.5 0.535885 15.1 0.557369 15.1918 0.61401 15.2719 0.694088 15.3285 0.785885 15.35 4.38589 15.35 4.38589 15.885899999999996 4.38589 16.4218 0.785885 16.4218 0.300548 16.3082 -0.12283199999999997 16.0087 -0.4222949999999999 15.5853 -0.535885 15.1 -0.535885 12.5 z" />
+        <path style="stroke-width: 0.25;stroke: brown;fill: url(#hatch-45-8);fill-rule: evenodd"
+            d="M -2.77523 -7 -2.77523 -8 -0.5358849999999998 -8 -0.5358849999999998 -10.6 -0.5573689999999999 -10.6918 -0.6140099999999998 -10.7719 -0.694088 -10.8285 -0.785885 -10.85 -4.38589 -10.85 -4.38589 -11.385899999999998 -4.38589 -11.9218 -0.785885 -11.9218 -0.30054700000000006 -11.8082 0.12283199999999991 -11.5087 0.42229499999999986 -11.0853 0.5358849999999998 -10.6 0.5358849999999998 -8 2.77523 -8 2.77523 -7 5.820770436051165E-08 -7 z" />
+    </g>
+    <defs>
+        <pattern id="hatch-45-1" width="2" height="2" patternUnits="userSpaceOnUse">
+            <line x1="2" y1="0" x2="0" y2="2" style="stroke: red;stroke-width: 0.125;stroke-linecap: square" />
+        </pattern>
+    </defs>
+    <defs>
+        <pattern id="hatch-45-2" width="2.23354" height="2.23354" patternUnits="userSpaceOnUse">
+            <line x1="2.23354" y1="0" x2="0" y2="2.23354"
+                style="stroke: green;stroke-width: 0.125;stroke-linecap: square" />
+        </pattern>
+    </defs>
+    <defs>
+        <pattern id="hatch-45-3" width="2" height="2" patternUnits="userSpaceOnUse">
+            <line x1="2" y1="0" x2="0" y2="2" style="stroke: blue;stroke-width: 0.125;stroke-linecap: square" />
+        </pattern>
+    </defs>
+    <defs>
+        <pattern id="hatch-45-4" width="0.692336" height="0.692336" patternUnits="userSpaceOnUse">
+            <line x1="0.692336" y1="0" x2="0" y2="0.692336"
+                style="stroke: orange;stroke-width: 0.125;stroke-linecap: square" />
+        </pattern>
+    </defs>
+    <defs>
+        <pattern id="hatch-45-5" width="1.678452" height="1.678452" patternUnits="userSpaceOnUse">
+            <line x1="1.678452" y1="0" x2="0" y2="1.678452"
+                style="stroke: purple;stroke-width: 0.125;stroke-linecap: square" />
+        </pattern>
+    </defs>
+    <defs>
+        <pattern id="hatch-45-6" width="2" height="2" patternUnits="userSpaceOnUse">
+            <line x1="2" y1="0" x2="0" y2="2" style="stroke: cyan;stroke-width: 0.125;stroke-linecap: square" />
+        </pattern>
+    </defs>
+    <defs>
+        <pattern id="hatch-45-7" width="0.7161120000000001" height="0.7161120000000001" patternUnits="userSpaceOnUse">
+            <line x1="0.7161120000000001" y1="0" x2="0" y2="0.7161120000000001"
+                style="stroke: magenta;stroke-width: 0.125;stroke-linecap: square" />
+        </pattern>
+    </defs>
+    <defs>
+        <pattern id="hatch-45-8" width="0.7161120000000001" height="0.7161120000000001" patternUnits="userSpaceOnUse">
+            <line x1="0.7161120000000001" y1="0" x2="0" y2="0.7161120000000001"
+                style="stroke: brown;stroke-width: 0.125;stroke-linecap: square" />
+        </pattern>
+    </defs>
+</svg>

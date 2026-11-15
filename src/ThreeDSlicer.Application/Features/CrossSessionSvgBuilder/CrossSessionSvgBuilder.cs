@@ -29,11 +29,13 @@ public class CrossSessionSvgBuilder
         var bounds = allBounds.GetBounds();
         var strokeWidth = ComputeInitialStrokeWidth(bounds, viewportWidth, viewportHeight);
 
+        var svgGroup = svgDocument.AddGroup();
+
         var index = 1;
         foreach (var mesh in meshes)
         {
             var color = GetColor(index - 1);
-            var meshBounds = AddPathes(svgDocument, mesh, color, index, strokeWidth);
+            var meshBounds = AddPathes(svgGroup, mesh, color, index, strokeWidth);
             AddHatchPattern(svgDocument, meshBounds, color, index, strokeWidth);
             index++;
         }
@@ -42,16 +44,17 @@ public class CrossSessionSvgBuilder
         var yMin = bounds.YMin > 0 ? bounds.YMin + 5 : bounds.YMin - 5;
 
         svgDocument.ViewBox = new SvgViewBox(xMin, yMin, bounds.Width + 2 * 5, bounds.Height + 2 * 5);
+        svgGroup.Transform = $"translate(0, {(yMin * 2 + svgDocument.ViewBox.Height).ToString(CultureInfo.InvariantCulture)}) scale(1, -1)";
 
         return svgDocument;
     }
 
-    public PolygonBounds AddPathes(SvgDocument svgDocument, MeshLoopList mesh, string color, int hatchId, double strokeWidth)
+    public PolygonBounds AddPathes(SvgGroup svgGroup, MeshLoopList mesh, string color, int hatchId, double strokeWidth)
     {
         var meshLoopsBounds = new List<PolygonBounds>();
         foreach (var item in mesh.Items)
         {
-            var path = svgDocument.AddPath();
+            var path = svgGroup.AddPath();
             FillPath(path, color, hatchId, strokeWidth);
 
             var allLoops = new List<Point3d[]> { item.Main };
