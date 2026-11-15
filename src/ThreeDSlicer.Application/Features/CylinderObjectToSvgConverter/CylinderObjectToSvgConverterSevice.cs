@@ -100,7 +100,7 @@ public class CylinderObjectToSvgConverterSevice(IOFileService fileService, ILogg
         var xMin = bounds.XMin > 0 ? bounds.XMin + 5 : bounds.XMin - 5;
         var yMin = bounds.YMin > 0 ? bounds.YMin + 5 : bounds.YMin - 5;
 
-        DebugCrossSection(cutPlane, crossCurveEdges, bounds, xMin, yMin);
+        DebugCrossSection(cutPlane, crossCurveEdges, bounds, xMin, yMin, meshObject.Name);
 
         var loops = GetLoops(crossCurveEdges.Select(ce => ce.CrossPoints.ToSegments(false)[0]).ToArray());
         //var index = 0;
@@ -122,7 +122,7 @@ public class CylinderObjectToSvgConverterSevice(IOFileService fileService, ILogg
         return GetMeshLoops(loops.Select(l => l.Select(p => p.ChangeAxises(cutPlane)).ToArray()).ToList());
     }
 
-    private void DebugCrossSection(Axises cutPlane, CrossSection[] crossCurveEdges, PolygonBounds bounds, double xMin, double yMin)
+    private void DebugCrossSection(Axises cutPlane, CrossSection[] crossCurveEdges, PolygonBounds bounds, double xMin, double yMin, string meshName)
     {
         var svgDocument = SvgDocument.Create();
         svgDocument.Units = "%";
@@ -155,7 +155,7 @@ public class CylinderObjectToSvgConverterSevice(IOFileService fileService, ILogg
             faceText.Text = item.FacePlane.Face.Id.ToString();
         }
 
-        fileService.SaveSvg($"{cutPlane.ToString()}_cross_slice_lined_debug", svgDocument.Element.OuterXml);
+        fileService.SaveSvg($"{meshName}_{cutPlane.ToString()}_cross_slice_lined_debug", svgDocument.Element.OuterXml);
     }
 
     private static Point3d GetAxisCutPlaneCenter(Extent size, Axises axis, int? relativePosition, Point3d defaultCenter)
@@ -273,6 +273,7 @@ public class CylinderObjectToSvgConverterSevice(IOFileService fileService, ILogg
 
         // Step 1: Build an adjacency map (Point -> Connected Neighbors)
         var adjacency = new Dictionary<int, List<Point3d>>();
+        var pointHashes = new List<KeyValuePair<int, Point3d>>();
 
         foreach (var line in lines)
         {
@@ -280,6 +281,12 @@ public class CylinderObjectToSvgConverterSevice(IOFileService fileService, ILogg
             var p2 = line.P2;
             var p1Hash = p1.GetHashCodeInTolerance();
             var p2Hash = p2.GetHashCodeInTolerance();
+
+            pointHashes.AddRange(new[]
+            {
+                new KeyValuePair<int, Point3d>(p1Hash, p1),
+                new KeyValuePair<int, Point3d>(p2Hash, p2)
+            });
 
             if (!adjacency.ContainsKey(p1Hash))
                 adjacency[p1Hash] = new List<Point3d>();
@@ -315,7 +322,7 @@ public class CylinderObjectToSvgConverterSevice(IOFileService fileService, ILogg
 
         while (remainingAdjacency.Count > 0)
         {
-            var curvePoints = GetLoopPoints(remainingAdjacency);
+            var curvePoints = GetLoopPoints(remainingAdjacency, pointHashes);
             curves.Add(curvePoints);
 
             if (curvePoints.Length == remainingAdjacency.Count)
@@ -344,29 +351,42 @@ public class CylinderObjectToSvgConverterSevice(IOFileService fileService, ILogg
         return curves;
     }
 
-    private Point3d[] GetLoopPoints(Dictionary<int, List<Point3d>> adjacency)
+    private Point3d[] GetLoopPoints(Dictionary<int, List<Point3d>> adjacency, List<KeyValuePair<int, Point3d>> pointHashes)
     {
         var orderedPoints = new List<Point3d>();
+
         Point3d startPoint = adjacency.First().Value.First();
+        var startHash = startPoint.GetHashCodeInTolerance();
         Point3d current = startPoint;
-        Point3d previous = default;
+
 
         // Find a valid starting neighbor
-        Point3d next = adjacency[current.GetHashCodeInTolerance()][0];
+        Point3d next = adjacency[startHash][0];
+        var nextHash = next.GetHashCodeInTolerance();
 
         orderedPoints.Add(current);
+
+        var original = adjacency.ToList()
+            .Select(kvp => new KeyValuePair<Point3d, List<Point3d>>(pointHashes.First(h => h.Key == kvp.Key).Value, kvp.Value))
+            .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
 
         while (!next.Equals(startPoint))
         {
             orderedPoints.Add(next);
 
             // Get the two neighbors of the current point
-            var neighbors = adjacency[next.GetHashCodeInTolerance()];
-
-            // The next point is the neighbor we didn't just come from
-            Point3d temp = next;
-            next = neighbors[0].Equals(current) ? neighbors[1] : neighbors[0];
-            current = temp;
+            if (adjacency.TryGetValue(nextHash, out var neighbors))
+            {
+                // The next point is the neighbor we didn't just come from
+                Point3d temp = next;
+                next = PointEquals(neighbors[0], current) ? neighbors[1] : neighbors[0];
+                nextHash = next.GetHashCodeInTolerance();
+                current = temp;
+            }
+            else
+            {
+                throw new InvalidOperationException($"No neighbors found for point {next.GetHashCodeInTolerance()}. This indicates a potential issue with the adjacency map.");
+            }
         }
 
         return orderedPoints.ToArray();
