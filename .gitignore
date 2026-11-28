@@ -200,6 +200,9 @@ PublishScripts/
 **/[Pp]ackages/*
 # except build/, which is used as an MSBuild target.
 !**/[Pp]ackages/build/
+# Keep the JS workspace packages under MainWebApp tracked (they are source, not NuGet packages)
+!src/ThreeDSlicer/MainWebApp/packages/svg-viewer/
+!src/ThreeDSlicer/MainWebApp/packages/svg-viewer/**
 # Uncomment if necessary however generally it will be regenerated when needed
 #!**/[Pp]ackages/repositories.config
 # NuGet v3's project.json files produces more ignorable files

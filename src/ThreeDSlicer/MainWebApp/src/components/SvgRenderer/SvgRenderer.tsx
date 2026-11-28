@@ -2,8 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { UncontrolledReactSVGPanZoom, ALIGN_LEFT, ALIGN_CENTER } from 'react-svg-pan-zoom';
 import { renderSvgNode } from '../../helpers/renderSvgNode';
 import { SvgViewer, type SvgViewerHandle } from '../SvgViewer/SvgViewer';
-import { SvgViewer1 } from '../SvgViewer/SvgViewer1';
-import { TOOL_PAN } from '../SvgViewer/constants';
+import { SvgViewer1, TOOL_PAN } from 'svg-viewer';
 
 export const SvgRenderer = ({ svgMarkup }: { svgMarkup: string }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
