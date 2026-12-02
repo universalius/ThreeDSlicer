@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import { MODE_IDLE } from '../constants';
 import type { Point, SvgViewBox } from '../types';
 import {

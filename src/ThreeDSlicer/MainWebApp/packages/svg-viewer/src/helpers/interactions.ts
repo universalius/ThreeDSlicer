@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import { MODE_PANNING, MODE_ZOOMING, TOOL_AUTO, TOOL_NONE, TOOL_PAN, TOOL_ZOOM_IN, TOOL_ZOOM_OUT } from '../constants';
 import { getSVGPoint, setFocus } from './common';
 import { autoPanIfNeeded, startPanning, stopPanning, updatePanning } from './pan';

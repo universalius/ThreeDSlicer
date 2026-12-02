@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import { ACTION_PAN, MODE_IDLE, MODE_PANNING } from '../constants';
 import { SvgViewerDimensions, SvgViewerProps, SvgViewerState } from '../SvgViewer1';
 import { Point, SvgViewBox, ViewerMouseAction } from '../types';

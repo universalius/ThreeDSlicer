@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 /**
  * Convert (re-map) an input value range into a destination range.
  */

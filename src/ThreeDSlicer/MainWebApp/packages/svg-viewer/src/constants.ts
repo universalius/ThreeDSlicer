@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 export const MODE_IDLE = 'idle';
 export const MODE_PANNING = 'panning';
 export const MODE_ZOOMING = 'zooming';

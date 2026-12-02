@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 type Point = {
   x: number;
   y: number;

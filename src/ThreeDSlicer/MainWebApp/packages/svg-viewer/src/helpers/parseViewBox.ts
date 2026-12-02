@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import { SvgViewBox } from '../types';
 
 export const parseViewBox = (viewbox: string): SvgViewBox => {

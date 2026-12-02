@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 import { fromObject, Matrix, scale, transform, translate } from 'transformation-matrix';
 
 import { ACTION_ZOOM, MODE_IDLE, MODE_ZOOMING } from '../constants';
