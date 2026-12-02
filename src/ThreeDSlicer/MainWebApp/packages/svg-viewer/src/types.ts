@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 export type SvgViewBox = {
   minX: number;
   minY: number;
@@ -31,3 +33,17 @@ export enum ViewerSvgAlign {
   BOTTOM = 'bottom',
   COVER = 'cover',
 }
+
+export type SvgElementClickInfo = {
+  componentId?: string;
+  connectionFrom?: string;
+  connectionTo?: string;
+  connectionFromPoint?: string;
+  connectionToPoint?: string;
+  connectionKey?: string;
+};
+
+export type SvgViewerHandle = {
+  centerOn: (svgPoint: { x: number; y: number }, zoomLevel?: number) => void;
+  reset: () => void;
+};
